@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>API de Localização — projeto de estudo</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        input, button { padding: 0.5rem; margin: 0.25rem 0; }
+    </style>
+</head>
+<body>
+    <h1>API de Localização — projeto de estudo</h1>
+    <p>Página simples para testar a API no navegador. Os valores são de teste,
+       digitados à mão — a API não coleta GPS de ninguém. Os dados ficam só no
+       banco local (MySQL) de quem está rodando o projeto.</p>
+
+    <h2>Enviar localização de teste</h2>
+    <input id="latitude" type="number" step="any" placeholder="Latitude (-90 a 90)" size="30">
+    <input id="longitude" type="number" step="any" placeholder="Longitude (-180 a 180)" size="30">
+    <button onclick="enviar()">Enviar</button>
+
+    <h2>Última localização</h2>
+    <button onclick="ultima()">Atualizar</button>
+    <p id="ultima">Nenhuma localização registrada ainda.</p>
+
+    <script>
+        // Envia uma localização de teste para a API (POST /localizacoes).
+        async function enviar() {
+            const latitude = parseFloat(document.getElementById('latitude').value);
+            const longitude = parseFloat(document.getElementById('longitude').value);
+            if (isNaN(latitude) || isNaN(longitude)) {
+                alert('Digite latitude e longitude.');
+                return;
+            }
+            const resposta = await fetch('/localizacoes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ latitude: latitude, longitude: longitude })
+            });
+            if (!resposta.ok) {
+                alert('Valor inválido: latitude de -90 a 90, longitude de -180 a 180.');
+                return;
+            }
+            ultima();
+        }
+
+        // Busca a última localização registrada (GET /localizacoes/ultima).
+        async function ultima() {
+            const resposta = await fetch('/localizacoes/ultima');
+            const texto = document.getElementById('ultima');
+            if (!resposta.ok) {
+                texto.textContent = 'Nenhuma localização registrada ainda.';
+                return;
+            }
+            const local = await resposta.json();
+            texto.textContent = 'Latitude: ' + local.latitude +
+                ' | Longitude: ' + local.longitude +
+                ' | Registrado em: ' + local.registradoEm;
+        }
+
+        ultima();
+    </script>
+</body>
+</html>

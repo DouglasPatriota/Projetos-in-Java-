@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>API de Tarefas — projeto de estudo</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        input, button { padding: 0.5rem; margin: 0.25rem 0; }
+        li { margin: 0.5rem 0; }
+    </style>
+</head>
+<body>
+    <h1>API de Tarefas — projeto de estudo</h1>
+    <p>Página simples para testar a API no navegador. Os dados ficam só no
+       banco local (MySQL) de quem está rodando o projeto.</p>
+
+    <h2>Nova tarefa</h2>
+    <input id="titulo" placeholder="Título (obrigatório)" size="40">
+    <input id="descricao" placeholder="Descrição (opcional)" size="40">
+    <button onclick="criar()">Criar</button>
+
+    <h2>Tarefas</h2>
+    <button onclick="listar()">Atualizar lista</button>
+    <ul id="lista"></ul>
+
+    <script>
+        // Busca as tarefas na API e mostra na lista.
+        async function listar() {
+            const resposta = await fetch('/tarefas');
+            const tarefas = await resposta.json();
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            tarefas.forEach(t => {
+                const item = document.createElement('li');
+                item.textContent = (t.concluida ? '✓ ' : '') + t.titulo +
+                    (t.descricao ? ' — ' + t.descricao : '');
+                // Botão simples para concluir / reabrir.
+                const botao = document.createElement('button');
+                botao.textContent = t.concluida ? 'Reabrir' : 'Concluir';
+                botao.onclick = async () => {
+                    await fetch('/tarefas/' + t.id, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ titulo: t.titulo, descricao: t.descricao, concluida: !t.concluida })
+                    });
+                    listar();
+                };
+                item.appendChild(botao);
+                lista.appendChild(item);
+            });
+        }
+
+        // Envia uma tarefa nova para a API (POST /tarefas).
+        async function criar() {
+            const titulo = document.getElementById('titulo').value.trim();
+            if (!titulo) {
+                alert('O título é obrigatório.');
+                return;
+            }
+            await fetch('/tarefas', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    titulo: titulo,
+                    descricao: document.getElementById('descricao').value
+                })
+            });
+            document.getElementById('titulo').value = '';
+            document.getElementById('descricao').value = '';
+            listar();
+        }
+
+        listar();
+    </script>
+</body>
+</html>
