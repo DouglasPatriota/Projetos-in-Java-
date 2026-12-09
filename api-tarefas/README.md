@@ -15,8 +15,8 @@ Exemplo de corpo para criar uma tarefa (POST):
 
 ```json
 {
-  "titulo": "Comprar pão",
-  "descricao": "Passar na padaria de manhã"
+  "titulo": "Ana Silva",
+  "descricao": "Corte de cabelo"
 }
 ```
 

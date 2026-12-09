@@ -2,33 +2,33 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>API de Tarefas — projeto de estudo</title>
+    <title>Agenda do Salão de Beleza</title>
     <style>
         body { font-family: sans-serif; background: #eef2f7; margin: 0; padding: 2rem 1rem; color: #222; }
         .caixa { background: white; max-width: 600px; margin: 0 auto; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { color: #1a7a3c; margin-top: 0; }
-        h2 { color: #1a7a3c; border-bottom: 2px solid #d9eadf; padding-bottom: 0.3rem; }
+        h1 { color: #9b2c6b; margin-top: 0; }
+        h2 { color: #9b2c6b; border-bottom: 2px solid #d9eadf; padding-bottom: 0.3rem; }
         p { color: #555; }
         input { padding: 0.6rem; margin: 0.25rem 0; border: 1px solid #ccc; border-radius: 8px; width: 100%; box-sizing: border-box; }
-        button { padding: 0.6rem 1.2rem; margin: 0.25rem 0; border: none; border-radius: 8px; background: #1a7a3c; color: white; cursor: pointer; }
-        button:hover { background: #14612f; }
-        li { background: #f2f7f3; margin: 0.5rem 0; padding: 0.6rem; border-radius: 8px; list-style: none; }
+        button { padding: 0.6rem 1.2rem; margin: 0.25rem 0; border: none; border-radius: 8px; background: #9b2c6b; color: white; cursor: pointer; }
+        button:hover { background: #7c2155; }
+        li { background: #faf0f5; margin: 0.5rem 0; padding: 0.6rem; border-radius: 8px; list-style: none; }
         ul { padding: 0; }
         li button { background: #ddd; color: #222; padding: 0.4rem 0.8rem; margin-left: 0.5rem; }
     </style>
 </head>
 <body>
     <div class="caixa">
-    <h1>API de Tarefas — projeto de estudo</h1>
-    <p>Página simples para testar a API no navegador. Os dados ficam só no
+    <h1>Agenda do Salão de Beleza</h1>
+    <p>Agenda simples para marcar horários no salão. Os dados ficam só no
        banco local (MySQL) de quem está rodando o projeto.</p>
 
-    <h2>Nova tarefa</h2>
-    <input id="titulo" placeholder="Título (obrigatório)" size="40">
-    <input id="descricao" placeholder="Descrição (opcional)" size="40">
-    <button onclick="criar()">Criar</button>
+    <h2>Novo agendamento</h2>
+    <input id="titulo" placeholder="Cliente (obrigatório)" size="40">
+    <input id="descricao" placeholder="Serviço (ex.: corte, escova)" size="40">
+    <button onclick="criar()">Agendar</button>
 
-    <h2>Tarefas</h2>
+    <h2>Agendamentos</h2>
     <button onclick="listar()">Atualizar lista</button>
     <ul id="lista"></ul>
 
@@ -63,7 +63,7 @@
         async function criar() {
             const titulo = document.getElementById('titulo').value.trim();
             if (!titulo) {
-                alert('O título é obrigatório.');
+                alert('O nome do cliente é obrigatório.');
                 return;
             }
             await fetch('/tarefas', {
