@@ -3,16 +3,6 @@
 Dois projetos **de estudo, de nível iniciante**, feitos para aprender desenvolvimento
 backend com Java, Spring Boot e MySQL — e para praticar API REST e banco de dados.
 
-> **Honestidade:** estes são projetos de estudo. Não foram usados em produção,
-> não tiveram clientes e não foram feitos em nenhum emprego. Foram criados para
-> aprender, testar e estudar — e é assim que devem ser apresentados.
-
-## Autor
-
-**Douglas Patriota Lopes** — estudante de Ciência da Computação na UDF
-(modalidade presencial), 3º/4º semestre, previsão de formatura em dezembro de 2028.
-GitHub: https://github.com/DouglasPatriota
-
 ## Os dois projetos
 
 | Pasta | O que faz | Tecnologias |

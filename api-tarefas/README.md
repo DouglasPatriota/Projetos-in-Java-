@@ -1,8 +1,7 @@
 # API de Tarefas (to-do) — projeto de estudo
 
 API REST simples, em Java com Spring Boot e MySQL, para criar, listar, atualizar
-e concluir tarefas. **Projeto de estudo, de nível iniciante** — não foi usado em
-produção nem por clientes.
+e concluir tarefas. **Projeto de estudo, de nível iniciante.**
 
 ## O que faz
 

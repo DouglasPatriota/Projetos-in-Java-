@@ -4,8 +4,7 @@ API simples, em Java com Spring Boot e MySQL, que recebe atualizações de
 localização e mostra a última localização numa página simples.
 **Projeto de estudo, de nível iniciante** — baseado no projeto mobile da
 faculdade, no qual foi testada uma API de localização que pega a localização
-em tempo real e vai atualizando. Não é um aplicativo publicado e não foi usado
-em produção nem por clientes.
+em tempo real e vai atualizando.
 
 ## O que faz
 
