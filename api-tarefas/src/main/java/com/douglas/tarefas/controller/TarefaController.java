@@ -14,26 +14,24 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// Controlador: aqui ficam os endpoints da API (as "rotas").
-// Todos começam com /tarefas.
+// endpoints da API de tarefas
 @RestController
 @RequestMapping("/tarefas")
 public class TarefaController {
 
     private final TarefaRepository repository;
 
-    // Injeção de dependência pelo construtor (boa prática do Spring).
     public TarefaController(TarefaRepository repository) {
         this.repository = repository;
     }
 
-    // GET /tarefas — lista todas as tarefas.
+    // lista todas as tarefas
     @GetMapping
     public List<Tarefa> listar() {
         return repository.findAll();
     }
 
-    // GET /tarefas/{id} — busca uma tarefa. Se não existir, devolve 404.
+    // busca uma tarefa pelo id
     @GetMapping("/{id}")
     public ResponseEntity<Tarefa> buscar(@PathVariable Long id) {
         return repository.findById(id)
@@ -41,15 +39,13 @@ public class TarefaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // POST /tarefas — cria uma tarefa.
-    // @Valid aplica as validações da classe Tarefa (título obrigatório).
-    // Se o título vier vazio, o Spring devolve 400 automaticamente.
+    // cria uma tarefa nova
     @PostMapping
     public Tarefa criar(@Valid @RequestBody Tarefa tarefa) {
         return repository.save(tarefa);
     }
 
-    // PUT /tarefas/{id} — atualiza título, descrição e conclusão.
+    // atualiza uma tarefa
     @PutMapping("/{id}")
     public ResponseEntity<Tarefa> atualizar(@PathVariable Long id,
                                            @Valid @RequestBody Tarefa dados) {
@@ -63,7 +59,7 @@ public class TarefaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // DELETE /tarefas/{id} — apaga uma tarefa. Se não existir, devolve 404.
+    // apaga uma tarefa
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> apagar(@PathVariable Long id) {
         if (!repository.existsById(id)) {
