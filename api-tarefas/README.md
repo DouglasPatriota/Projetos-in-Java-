@@ -15,8 +15,8 @@ Exemplo de corpo para criar uma tarefa (POST):
 
 ```json
 {
-  "titulo": "Estudar Spring Boot",
-  "descricao": "Criar uma API simples e testar no Postman"
+  "titulo": "Comprar pão",
+  "descricao": "Passar na padaria de manhã"
 }
 ```
 

@@ -40,8 +40,8 @@ class TarefaControllerTest {
     void criarTarefaComTituloDeveSalvar() throws Exception {
         mockMvc.perform(post("/tarefas")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"titulo\": \"Estudar Java\", \"descricao\": \"Teste\"}"))
+                        .content("{\"titulo\": \"Comprar pão\", \"descricao\": \"Passar na padaria\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.titulo").value("Estudar Java"));
+                .andExpect(jsonPath("$.titulo").value("Comprar pão"));
     }
 }

@@ -2,7 +2,7 @@
 -- Para praticar no MySQL: SELECT, INSERT, UPDATE e DELETE.
 -- Exemplos:
 --   SELECT * FROM tarefas;
---   INSERT INTO tarefas (titulo, descricao, concluida) VALUES ('Estudar Java', 'Revisar classes e métodos', false);
+--   INSERT INTO tarefas (titulo, descricao, concluida) VALUES ('Comprar pão', 'Passar na padaria', false);
 --   UPDATE tarefas SET concluida = true WHERE id = 1;
 --   DELETE FROM tarefas WHERE id = 1;
 
