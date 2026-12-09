@@ -25,6 +25,12 @@ Os valores acima são um exemplo de teste (Brasília). A API **não coleta GPS
 sozinha**: ela só guarda os valores que alguém envia para ela — na página de
 teste, os valores são digitados à mão.
 
+## Como fica
+
+A página de teste no navegador, com uma localização de teste (Brasília):
+
+![API de Localização](print-localizacao.svg)
+
 ## Como rodar
 
 1. Instale o Java 17, o Maven e o MySQL.

@@ -20,6 +20,12 @@ Exemplo de corpo para criar uma tarefa (POST):
 }
 ```
 
+## Como fica
+
+A página de teste no navegador, como uma agenda de salão de beleza:
+
+![Agenda do Salão de Beleza](print-agenda-salao.svg)
+
 ## Como rodar
 
 1. Instale o Java 17, o Maven e o MySQL.

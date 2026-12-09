@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" font-family="sans-serif">
+<rect width="980" height="560" fill="#e8f0f8"/>
+<rect y="0" width="980" height="46" fill="#e8e8e8"/>
+<rect x="60" y="10" width="860" height="26" rx="13" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="80" y="28" font-size="15" fill="#333333">localhost:8080</text>
+<text x="20" y="30" font-size="18" fill="#666666">&lt;</text>
+<rect x="180" y="70" width="620" height="440" rx="12" fill="#ffffff" stroke="#dddddd"/>
+<text x="212" y="122" font-size="24" font-weight="bold" fill="#1a5fb4">API de Localização</text>
+<text x="212" y="172" font-size="18" font-weight="bold" fill="#1a5fb4">Enviar localização de teste</text>
+<rect x="212" y="184" width="380" height="36" rx="8" fill="#ffffff" stroke="#cccccc"/>
+<text x="222" y="207" font-size="13" fill="#777777">Latitude (-90 a 90)</text>
+<rect x="212" y="228" width="380" height="36" rx="8" fill="#ffffff" stroke="#cccccc"/>
+<text x="222" y="251" font-size="13" fill="#777777">Longitude (-180 a 180)</text>
+<rect x="604" y="184" width="70" height="36" rx="8" fill="#1a5fb4"/>
+<text x="616" y="207" font-size="13" fill="#ffffff">Enviar</text>
+<text x="212" y="314" font-size="18" font-weight="bold" fill="#1a5fb4">Última localização</text>
+<rect x="212" y="324" width="130" height="34" rx="8" fill="#1a5fb4"/>
+<text x="224" y="346" font-size="13" fill="#ffffff">Atualizar</text>
+<rect x="212" y="374" width="576" height="52" rx="8" fill="#f2f6fb"/>
+<text x="226" y="406" font-size="14" fill="#000000">Latitude: -15.7939 | Longitude: -47.8828</text>
+</svg>
