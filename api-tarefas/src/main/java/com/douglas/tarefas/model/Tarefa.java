@@ -28,6 +28,9 @@ public class Tarefa {
 
     private boolean concluida = false;
 
+    // começa false e vira true quando o agendamento é confirmado
+    private boolean confirmado = false;
+
     private LocalDateTime criadoEm = LocalDateTime.now();
 
     public Tarefa() {
@@ -64,6 +67,14 @@ public class Tarefa {
 
     public void setConcluida(boolean concluida) {
         this.concluida = concluida;
+    }
+
+    public boolean isConfirmado() {
+        return confirmado;
+    }
+
+    public void setConfirmado(boolean confirmado) {
+        this.confirmado = confirmado;
     }
 
     public LocalDateTime getCriadoEm() {

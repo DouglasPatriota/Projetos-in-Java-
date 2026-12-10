@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Encurtador de Links</title>
+    <style>
+        body { font-family: sans-serif; background: #eef2f7; margin: 0; padding: 2rem 1rem; color: #222; }
+        .caixa { background: white; max-width: 600px; margin: 0 auto; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0f766e; margin-top: 0; }
+        h2 { color: #0f766e; border-bottom: 2px solid #ccfbf1; padding-bottom: 0.3rem; }
+        p { color: #555; }
+        input { padding: 0.6rem; margin: 0.25rem 0; border: 1px solid #ccc; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        button { padding: 0.6rem 1.2rem; margin: 0.25rem 0; border: none; border-radius: 8px; background: #0f766e; color: white; cursor: pointer; }
+        button:hover { background: #0b5e57; }
+        li { background: #f0fdfa; margin: 0.5rem 0; padding: 0.6rem; border-radius: 8px; list-style: none; word-break: break-all; }
+        ul { padding: 0; }
+        #curto { background: #f0fdfa; padding: 0.8rem; border-radius: 8px; }
+        #curto a { color: #0f766e; }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+    <h1>Encurtador de Links</h1>
+    <h2>Encurtar um link</h2>
+    <input id="url" placeholder="Cole a URL (começando com http:// ou https://)" size="60">
+    <button onclick="criar()">Encurtar</button>
+    <p id="curto"></p>
+
+    <h2>Links encurtados</h2>
+    <button onclick="listar()">Atualizar lista</button>
+    <ul id="lista"></ul>
+
+    <script>
+        // Envia uma URL para a API e mostra o link curto (POST /links).
+        async function criar() {
+            const url = document.getElementById('url').value.trim();
+            if (!url) {
+                alert('Digite uma URL.');
+                return;
+            }
+            const resposta = await fetch('/links', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ urlOriginal: url })
+            });
+            const texto = document.getElementById('curto');
+            if (!resposta.ok) {
+                texto.textContent = 'URL inválida: tem que começar com http:// ou https://.';
+                return;
+            }
+            const link = await resposta.json();
+            const curto = window.location.origin + '/' + link.codigo;
+            texto.innerHTML = '';
+            texto.appendChild(document.createTextNode('Link curto: '));
+            const a = document.createElement('a');
+            a.href = curto;
+            a.textContent = curto;
+            a.target = '_blank';
+            texto.appendChild(a);
+            document.getElementById('url').value = '';
+            listar();
+        }
+
+        // Busca os links na API e mostra na lista.
+        async function listar() {
+            const resposta = await fetch('/links');
+            const links = await resposta.json();
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            links.forEach(l => {
+                const item = document.createElement('li');
+                const curto = window.location.origin + '/' + l.codigo;
+                const a = document.createElement('a');
+                a.href = curto;
+                a.textContent = curto;
+                a.target = '_blank';
+                item.appendChild(a);
+                item.appendChild(document.createTextNode(' → ' + l.urlOriginal));
+                lista.appendChild(item);
+            });
+        }
+
+        listar();
+    </script>
+    </div>
+</body>
+</html>

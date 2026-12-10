@@ -54,6 +54,18 @@ public class TarefaController {
                     tarefa.setTitulo(dados.getTitulo());
                     tarefa.setDescricao(dados.getDescricao());
                     tarefa.setConcluida(dados.isConcluida());
+                    tarefa.setConfirmado(dados.isConfirmado());
+                    return ResponseEntity.ok(repository.save(tarefa));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // confirma um agendamento (marcado como confirmado = true)
+    @PutMapping("/{id}/confirmar")
+    public ResponseEntity<Tarefa> confirmar(@PathVariable Long id) {
+        return repository.findById(id)
+                .map(tarefa -> {
+                    tarefa.setConfirmado(true);
                     return ResponseEntity.ok(repository.save(tarefa));
                 })
                 .orElse(ResponseEntity.notFound().build());

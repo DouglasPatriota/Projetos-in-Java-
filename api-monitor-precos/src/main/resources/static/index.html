@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor de Preços</title>
+    <style>
+        body { font-family: sans-serif; background: #eef2f7; margin: 0; padding: 2rem 1rem; color: #222; }
+        .caixa { background: white; max-width: 600px; margin: 0 auto; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #92400e; margin-top: 0; }
+        h2 { color: #92400e; border-bottom: 2px solid #fef3c7; padding-bottom: 0.3rem; }
+        p { color: #555; }
+        input { padding: 0.6rem; margin: 0.25rem 0; border: 1px solid #ccc; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        button { padding: 0.6rem 1.2rem; margin: 0.25rem 0; border: none; border-radius: 8px; background: #92400e; color: white; cursor: pointer; }
+        button:hover { background: #78350f; }
+        li { background: #fffbeb; margin: 0.5rem 0; padding: 0.6rem; border-radius: 8px; list-style: none; }
+        ul { padding: 0; }
+        li input { width: 8rem; display: inline-block; }
+        li button { background: #ddd; color: #222; padding: 0.4rem 0.8rem; margin-left: 0.5rem; }
+        .caiu { color: #15803d; font-weight: bold; }
+        #aviso { background: #f0fdf4; padding: 0.8rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+    <h1>Monitor de Preços</h1>
+    <h2>Cadastrar um produto</h2>
+    <input id="nome" placeholder="Produto (obrigatório) - ex.: Fone de ouvido" size="40">
+    <input id="preco" type="number" step="0.01" min="0" placeholder="Preço atual (ex.: 199.90)" size="20">
+    <button onclick="criar()">Cadastrar</button>
+    <p id="aviso"></p>
+
+    <h2>Produtos monitorados</h2>
+    <button onclick="listar()">Atualizar lista</button>
+    <ul id="lista"></ul>
+
+    <h2>Histórico de preços</h2>
+    <ul id="historico"></ul>
+
+    <script>
+        // Mostra os produtos na lista, cada um com o campo de preço novo.
+        function mostrar(produtos) {
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            produtos.forEach(p => {
+                const item = document.createElement('li');
+                item.textContent = p.nome + ' — R$ ' + p.precoAtual + ' ';
+                const campo = document.createElement('input');
+                campo.type = 'number';
+                campo.step = '0.01';
+                campo.min = '0';
+                campo.placeholder = 'Preço novo';
+                item.appendChild(campo);
+                const botaoPreco = document.createElement('button');
+                botaoPreco.textContent = 'Registrar preço';
+                botaoPreco.onclick = async () => {
+                    const novo = parseFloat(campo.value);
+                    if (isNaN(novo) || novo <= 0) {
+                        alert('Digite um preço válido.');
+                        return;
+                    }
+                    await fetch('/produtos/' + p.id + '/precos', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ valor: novo })
+                    });
+                    // avisa quando o preço novo é menor que o anterior
+                    const aviso = document.getElementById('aviso');
+                    if (novo < p.precoAtual) {
+                        aviso.textContent = 'Preço caiu! ' + p.nome + ' era R$ ' +
+                            p.precoAtual + ' e agora está R$ ' + novo + '.';
+                    } else {
+                        aviso.textContent = '';
+                    }
+                    listar();
+                    verHistorico(p.id);
+                };
+                item.appendChild(botaoPreco);
+                const botaoHist = document.createElement('button');
+                botaoHist.textContent = 'Histórico';
+                botaoHist.onclick = () => verHistorico(p.id);
+                item.appendChild(botaoHist);
+                lista.appendChild(item);
+            });
+        }
+
+        // Busca o histórico de preços de um produto.
+        async function verHistorico(id) {
+            const resposta = await fetch('/produtos/' + id + '/historico');
+            const precos = await resposta.json();
+            const lista = document.getElementById('historico');
+            lista.innerHTML = '';
+            precos.forEach(pr => {
+                const item = document.createElement('li');
+                item.textContent = 'R$ ' + pr.valor + ' — ' + pr.registradoEm;
+                lista.appendChild(item);
+            });
+        }
+
+        // Busca os produtos na API.
+        async function listar() {
+            const resposta = await fetch('/produtos');
+            mostrar(await resposta.json());
+        }
+
+        // Cadastra um produto novo (POST /produtos).
+        async function criar() {
+            const nome = document.getElementById('nome').value.trim();
+            const preco = parseFloat(document.getElementById('preco').value);
+            if (!nome || isNaN(preco) || preco <= 0) {
+                alert('Digite o nome do produto e um preço válido.');
+                return;
+            }
+            await fetch('/produtos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nome: nome, precoAtual: preco })
+            });
+            document.getElementById('nome').value = '';
+            document.getElementById('preco').value = '';
+            listar();
+        }
+
+        listar();
+    </script>
+    </div>
+</body>
+</html>

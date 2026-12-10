@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Presentes</title>
+    <style>
+        body { font-family: sans-serif; background: #eef2f7; margin: 0; padding: 2rem 1rem; color: #222; }
+        .caixa { background: white; max-width: 600px; margin: 0 auto; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #7c3aed; margin-top: 0; }
+        h2 { color: #7c3aed; border-bottom: 2px solid #ede9fe; padding-bottom: 0.3rem; }
+        p { color: #555; }
+        input { padding: 0.6rem; margin: 0.25rem 0; border: 1px solid #ccc; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        button { padding: 0.6rem 1.2rem; margin: 0.25rem 0; border: none; border-radius: 8px; background: #7c3aed; color: white; cursor: pointer; }
+        button:hover { background: #5b21b6; }
+        li { background: #f5f3ff; margin: 0.5rem 0; padding: 0.6rem; border-radius: 8px; list-style: none; }
+        ul { padding: 0; }
+        li button { background: #ddd; color: #222; padding: 0.4rem 0.8rem; margin-left: 0.5rem; }
+        .reservado { color: #7c3aed; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+    <h1>Lista de Presentes</h1>
+    <h2>Cadastrar um presente</h2>
+    <input id="item" placeholder="Item (obrigatório) - ex.: Jogo de panelas" size="40">
+    <input id="descricao" placeholder="Descrição (ex.: panelas antiaderentes)" size="40">
+    <input id="reservadoPor" placeholder="Quem vai dar (opcional)" size="40">
+    <button onclick="criar()">Cadastrar</button>
+
+    <h2>Presentes</h2>
+    <button onclick="listar()">Mostrar todos</button>
+    <button onclick="listarDisponiveis()">Mostrar só os disponíveis</button>
+    <ul id="lista"></ul>
+
+    <script>
+        // Mostra os presentes na lista.
+        function mostrar(presentes) {
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            presentes.forEach(p => {
+                const item = document.createElement('li');
+                let texto = p.item + (p.descricao ? ' — ' + p.descricao : '');
+                if (p.reservado) {
+                    texto += ' — Reservado por ' + (p.reservadoPor || 'alguém');
+                }
+                item.textContent = texto;
+                // Botão para reservar um presente que ainda está disponível.
+                if (!p.reservado) {
+                    const botao = document.createElement('button');
+                    botao.textContent = 'Reservar';
+                    botao.onclick = async () => {
+                        const nome = prompt('Quem vai dar este presente?');
+                        if (!nome) {
+                            return;
+                        }
+                        await fetch('/presentes/' + p.id + '/reservar', {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ reservadoPor: nome })
+                        });
+                        listar();
+                    };
+                    item.appendChild(botao);
+                }
+                lista.appendChild(item);
+            });
+        }
+
+        // Busca todos os presentes na API.
+        async function listar() {
+            const resposta = await fetch('/presentes');
+            mostrar(await resposta.json());
+        }
+
+        // Busca só os presentes disponíveis na API.
+        async function listarDisponiveis() {
+            const resposta = await fetch('/presentes/disponiveis');
+            mostrar(await resposta.json());
+        }
+
+        // Cadastra um presente novo (POST /presentes).
+        async function criar() {
+            const item = document.getElementById('item').value.trim();
+            if (!item) {
+                alert('O item é obrigatório.');
+                return;
+            }
+            await fetch('/presentes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    item: item,
+                    descricao: document.getElementById('descricao').value,
+                    reservadoPor: document.getElementById('reservadoPor').value || null
+                })
+            });
+            document.getElementById('item').value = '';
+            document.getElementById('descricao').value = '';
+            document.getElementById('reservadoPor').value = '';
+            listar();
+        }
+
+        listar();
+    </script>
+    </div>
+</body>
+</html>

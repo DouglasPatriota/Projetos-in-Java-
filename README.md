@@ -1,17 +1,20 @@
 # Projetos Iniciantes em Java
 
-Dois projetos **de estudo, de nível iniciante**, feitos para aprender desenvolvimento
+Cinco projetos **de estudo, de nível iniciante**, feitos para aprender desenvolvimento
 backend com Java, Spring Boot e MySQL — e para praticar API REST e banco de dados.
 
-## Os dois projetos
+## Os cinco projetos
 
 | Pasta | O que faz | Tecnologias |
 |---|---|---|
 | [api-tarefas](./api-tarefas) | API de tarefas (to-do): criar, listar, atualizar e concluir tarefas | Java 17, Spring Boot, MySQL |
 | [api-localizacao](./api-localizacao) | API de localização em tempo real: recebe e mostra a última localização | Java 17, Spring Boot, MySQL |
+| [api-encurtador-links](./api-encurtador-links) | Encurtador de links: cria um link curto e redireciona para a URL original | Java 17, Spring Boot, MySQL |
+| [api-lista-presentes](./api-lista-presentes) | Lista de presentes: cadastra itens e marca os que já foram reservados | Java 17, Spring Boot, MySQL |
+| [api-monitor-precos](./api-monitor-precos) | Monitor de preços: guarda o histórico de preços de um produto e avisa quando o preço cai | Java 17, Spring Boot, MySQL |
 
 Cada projeto tem o seu próprio `README.md`, com o que ele faz, como rodar e o que
-foi aprendido com ele. Os dois têm uma página simples (HTML) para testar no
+foi aprendido com ele. Cada um tem uma página simples (HTML) para testar no
 navegador, sem precisar instalar nada além do Java e do MySQL.
 
 ## Como rodar (resumo)

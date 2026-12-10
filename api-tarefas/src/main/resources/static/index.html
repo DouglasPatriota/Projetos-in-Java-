@@ -39,7 +39,8 @@
             tarefas.forEach(t => {
                 const item = document.createElement('li');
                 item.textContent = (t.concluida ? '✓ ' : '') + t.titulo +
-                    (t.descricao ? ' — ' + t.descricao : '');
+                    (t.descricao ? ' — ' + t.descricao : '') +
+                    (t.confirmado ? ' — Confirmado' : '');
                 // Botão simples para concluir / reabrir.
                 const botao = document.createElement('button');
                 botao.textContent = t.concluida ? 'Reabrir' : 'Concluir';
@@ -47,11 +48,23 @@
                     await fetch('/tarefas/' + t.id, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ titulo: t.titulo, descricao: t.descricao, concluida: !t.concluida })
+                        body: JSON.stringify({ titulo: t.titulo, descricao: t.descricao, concluida: !t.concluida, confirmado: t.confirmado })
                     });
                     listar();
                 };
                 item.appendChild(botao);
+                // Botão para confirmar o agendamento.
+                if (!t.confirmado) {
+                    const botaoConfirmar = document.createElement('button');
+                    botaoConfirmar.textContent = 'Confirmar';
+                    botaoConfirmar.onclick = async () => {
+                        await fetch('/tarefas/' + t.id + '/confirmar', {
+                            method: 'PUT'
+                        });
+                        listar();
+                    };
+                    item.appendChild(botaoConfirmar);
+                }
                 lista.appendChild(item);
             });
         }

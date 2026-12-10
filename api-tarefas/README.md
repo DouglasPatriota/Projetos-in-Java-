@@ -8,7 +8,10 @@ e concluir tarefas. **Projeto de estudo, de nível iniciante.**
 - `GET /tarefas` — lista todas as tarefas.
 - `GET /tarefas/{id}` — busca uma tarefa pelo id.
 - `POST /tarefas` — cria uma tarefa (título obrigatório).
-- `PUT /tarefas/{id}` — atualiza título, descrição e conclusão.
+- `PUT /tarefas/{id}` — atualiza título, descrição, conclusão e confirmação.
+- `PUT /tarefas/{id}/confirmar` — confirma um agendamento (o campo
+  `confirmado` começa `false` e vira `true`). Na página, cada agendamento tem
+  um botão "Confirmar" e os confirmados mostram "Confirmado" na lista.
 - `DELETE /tarefas/{id}` — apaga uma tarefa.
 
 Exemplo de corpo para criar uma tarefa (POST):
@@ -66,7 +69,7 @@ Na primeira vez, o Maven baixa as dependências — pode demorar alguns minutos.
 ## Como o projeto está organizado
 
 - `model/Tarefa.java` — a tarefa (tabela `tarefas`): id, título, descrição,
-  concluída e data de criação. O título é obrigatório (validação simples).
+  concluída, confirmada e data de criação. O título é obrigatório (validação simples).
 - `repository/TarefaRepository.java` — conversa com o banco (Spring Data JPA).
 - `controller/TarefaController.java` — os endpoints da API (GET, POST, PUT, DELETE).
 - `TarefasApplication.java` — classe principal, que inicia o Spring Boot.
@@ -81,4 +84,6 @@ Na primeira vez, o Maven baixa as dependências — pode demorar alguns minutos.
 - Validar os dados de entrada (título obrigatório) e devolver erro claro
   (400) quando o dado é inválido, e 404 quando a tarefa não existe.
 - Separar o código em camadas: modelo, repositório e controlador.
+- Fazer uma ação que muda só um campo de um registro (confirmar o
+  agendamento) com PUT, sem precisar mandar o objeto inteiro.
 - Testar a API no navegador e no Postman.
